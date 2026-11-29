@@ -71,7 +71,7 @@ Docker running.
 
 | Issue                 | Fix                                          |
 | --------------------- | -------------------------------------------- |
-| Node version mismatch | `nvm use` or Node ≥ 26.13                    |
+| Node version mismatch | `nvm use` or Node ≥ 26.13.1                  |
 | `Invalid CV profile`  | Check `content/<slug>.yaml` has all sections |
 | Port 3000 in use      | Stop other `next dev` or use another port    |
 | Percy fails locally   | Set `PERCY_TOKEN`                            |
