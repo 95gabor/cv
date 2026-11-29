@@ -3,7 +3,7 @@
 # CV data is read from content/*.yaml at build time.
 FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS builder
 
-RUN corepack enable && corepack prepare pnpm@12.4.1 --activate
+RUN npm install --global pnpm@12.4.1
 
 WORKDIR /app
 
