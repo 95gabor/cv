@@ -35,7 +35,7 @@
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
+    "@commitlint/config-conventional": "^21.3.0",
     "@percy/cli": "1.33.1",
     "@percy/playwright": "^1.1.2",
     "@playwright/test": "^1.65.1",
