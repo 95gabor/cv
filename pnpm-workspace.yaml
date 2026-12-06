@@ -7,7 +7,11 @@ overrides:
   # Percy still resolves fast-xml-parser@4.x without this; audit needs >=5.7.0.
   fast-xml-parser: 5.12.1
   # typescript-eslint > typescript-estree still resolves vulnerable minimatch; audit needs >=11.0.1. Dev-only (lint).
-  minimatch: 11.0.9
+  minimatch: 11.0.10
+  # Percy transitive trees resolve cross-spawn@7.0.6 (critical/high ReDoS-class advisories); needs >=7.1.1.
+  cross-spawn: 7.1.2
+  # @percy/cli-doctor resolves ws@8.22.1; audit needs >=8.23.0.
+  ws: 8.23.1
 
 allowBuilds:
   '@parcel/watcher': true
@@ -20,4 +24,6 @@ allowBuilds:
 
 
 minimumReleaseAgeExclude:
-  - minimatch@11.0.9
+  - minimatch@11.0.10
+  - cross-spawn@7.1.2
+  - ws@8.23.1

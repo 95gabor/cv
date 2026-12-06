@@ -6,7 +6,7 @@ Human guide: [`../../setup.md`](../../setup.md)
 
 ```bash
 cd /path/to/cv
-nvm use                    # Node 26.13.1
+nvm use                    # Node 26.14.0
 pnpm install
 cp .env.example .env.local
 pnpm run dev               # http://localhost:3000
