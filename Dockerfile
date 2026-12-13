@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Multi-stage production image: Next.js static export inside Docker, served by nginx.
 # CV data is read from content/*.yaml at build time.
-FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS builder
+FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS builder
 
 RUN npm install --global pnpm@12.4.1
 
@@ -18,7 +18,7 @@ ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 RUN pnpm run generate
 
 # --- Production Stage ---
-FROM nginx:1.31.10-alpine3.24-slim@sha256:c293b28729906d97fa5302fce3bd79bd27a3ea9a5d9604e21c6ff0ebf14549fc AS production
+FROM nginx:1.31.11-alpine3.24-slim@sha256:16e1ee2677b0d3bd86f318c5d92e53e77fd84ee60a51313f712b805367059865 AS production
 
 RUN rm -f /usr/share/nginx/html/index.html
 
