@@ -5,11 +5,11 @@ inputs:
   node-version:
     description: Node.js version to install
     required: false
-    default: "26.14.0"
+    default: "26.15.1"
   pnpm-version:
     description: pnpm version to install
     required: false
-    default: "12.4.1"
+    default: "12.31.0"
 
 runs:
   using: composite
