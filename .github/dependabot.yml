@@ -1,19 +1,32 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
+# Documentation for all configuration options:
 # https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
 
 version: 2
 updates:
-  - package-ecosystem: 'docker' # See documentation for possible values
-    directory: '/' # Location of package manifests
+  - package-ecosystem: 'docker'
+    directory: '/'
     schedule:
       interval: 'monthly'
-  - package-ecosystem: 'npm' # See documentation for possible values
-    directory: '/' # Location of package manifests
+    groups:
+      docker:
+        patterns: ['*']
+  - package-ecosystem: 'npm'
+    directory: '/'
     schedule:
       interval: 'monthly'
+    groups:
+      # Major updates are left ungrouped on purpose: a breaking one gets its own
+      # PR and cannot block the rest.
+      npm-minor-patch:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+      npm-security:
+        applies-to: security-updates
+        patterns: ['*']
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
       interval: 'monthly'
+    groups:
+      github-actions:
+        patterns: ['*']
